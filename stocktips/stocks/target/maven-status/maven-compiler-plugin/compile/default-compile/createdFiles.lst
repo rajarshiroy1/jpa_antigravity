@@ -1,0 +1,12 @@
+com\stocktips\engine\Prediction.class
+com\stocktips\engine\TechnicalAnalyzer.class
+com\stocktips\db\PredictionTracker.class
+com\stocktips\db\TrackedPrediction.class
+com\stocktips\Launcher.class
+com\stocktips\db\PredictionTracker$1.class
+com\stocktips\App.class
+com\stocktips\engine\PredictionEngine.class
+com\stocktips\ui\PrimaryController.class
+com\stocktips\engine\MarketDataFetcher.class
+com\stocktips\engine\TechnicalAnalyzer$AnalysisResult.class
+com\stocktips\ui\PrimaryController$1.class

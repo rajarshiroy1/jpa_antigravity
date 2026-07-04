@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TreeView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<GridPane alignment="CENTER" hgap="15.0" vgap="15.0" style="-fx-background-color: #121620; -fx-padding: 15;" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jyotish.PrimaryController">
+    <columnConstraints>
+        <ColumnConstraints percentWidth="30.0"/>
+        <ColumnConstraints percentWidth="70.0"/>
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints percentHeight="100.0"/>
+    </rowConstraints>
+
+    <children>
+        <!-- LEFT PANEL: INPUT CONTROLS -->
+        <VBox spacing="10.0" style="-fx-background-color: #1a1e29; -fx-border-color: #d4af37; -fx-border-width: 1.5; -fx-border-radius: 8; -fx-background-radius: 8;" GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <padding>
+                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+            <children>
+                <Label text="Vedic Jyotish" textFill="#d4af37">
+                    <font>
+                        <Font name="System Bold" size="24.0" />
+                    </font>
+                </Label>
+                <Label text="Horoscope Calculator" textFill="#808595" style="-fx-padding: 0 0 10 0;"/>
+
+                <Label text="Date of Birth" textFill="#ffffff" />
+                <DatePicker fx:id="datePicker" prefWidth="250.0" style="-fx-background-color: #121620; -fx-text-fill: white;" />
+
+                <Label text="Time of Birth (Hour : Min : Sec)" textFill="#ffffff" />
+                <HBox spacing="5.0">
+                    <children>
+                        <ComboBox fx:id="hourCombo" prefWidth="70.0" promptText="HH" style="-fx-background-color: #121620; -fx-text-fill: white;" />
+                        <ComboBox fx:id="minCombo" prefWidth="70.0" promptText="MM" style="-fx-background-color: #121620; -fx-text-fill: white;" />
+                        <ComboBox fx:id="secCombo" prefWidth="70.0" promptText="SS" style="-fx-background-color: #121620; -fx-text-fill: white;" />
+                    </children>
+                </HBox>
+
+                <Label text="Place of Birth" textFill="#ffffff" />
+                <ComboBox fx:id="cityCombo" prefWidth="250.0" promptText="Select a City..." style="-fx-background-color: #121620; -fx-text-fill: white;" />
+
+                <HBox spacing="10.0">
+                    <children>
+                        <VBox>
+                            <children>
+                                <Label text="Lat (Deg)" textFill="#808595" />
+                                <TextField fx:id="latField" prefWidth="70.0" style="-fx-background-color: #121620; -fx-text-fill: white;" />
+                            </children>
+                        </VBox>
+                        <VBox>
+                            <children>
+                                <Label text="Lon (Deg)" textFill="#808595" />
+                                <TextField fx:id="lonField" prefWidth="70.0" style="-fx-background-color: #121620; -fx-text-fill: white;" />
+                            </children>
+                        </VBox>
+                        <VBox>
+                            <children>
+                                <Label text="UTC Offset" textFill="#808595" />
+                                <TextField fx:id="tzField" prefWidth="70.0" style="-fx-background-color: #121620; -fx-text-fill: white;" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <Label text="Ayanamsha System" textFill="#ffffff" />
+                <ComboBox fx:id="ayanCombo" prefWidth="250.0" style="-fx-background-color: #121620; -fx-text-fill: white;" />
+
+                <Label text="Chart Style" textFill="#ffffff" />
+                <ComboBox fx:id="styleCombo" prefWidth="250.0" style="-fx-background-color: #121620; -fx-text-fill: white;" />
+
+                <Button fx:id="calculateButton" onAction="#handleCalculate" prefWidth="250.0" text="Calculate Horoscope" style="-fx-background-color: linear-gradient(to right, #1e3c72, #2a5298); -fx-text-fill: white; -fx-font-weight: bold; -fx-border-color: #d4af37; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 10 0 10 0; -fx-cursor: hand;" />
+            </children>
+        </VBox>
+
+        <!-- RIGHT PANEL: TABBED PANELS -->
+        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE" style="-fx-background-color: #1a1e29; -fx-border-color: #d4af37; -fx-border-width: 1.5; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 5;" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <tabs>
+                <!-- TAB 1: CHARTS -->
+                <Tab text="Divisional Charts (Vargas)">
+                    <content>
+                        <GridPane hgap="10.0" vgap="10.0" style="-fx-padding: 10; -fx-background-color: #121620;">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50.0"/>
+                                <ColumnConstraints percentWidth="50.0"/>
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints percentHeight="50.0"/>
+                                <RowConstraints percentHeight="50.0"/>
+                            </rowConstraints>
+                            <children>
+                                <!-- D1 -->
+                                <VBox alignment="CENTER" spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <children>
+                                        <Label text="Rashi Chart (D1)" textFill="#d4af37" style="-fx-font-weight: bold;" />
+                                        <StackPane fx:id="d1Pane" VBox.vgrow="ALWAYS" style="-fx-border-color: #333d52; -fx-border-width: 1;" />
+                                    </children>
+                                </VBox>
+                                <!-- D9 -->
+                                <VBox alignment="CENTER" spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <children>
+                                        <Label text="Navamsha Chart (D9)" textFill="#d4af37" style="-fx-font-weight: bold;" />
+                                        <StackPane fx:id="d9Pane" VBox.vgrow="ALWAYS" style="-fx-border-color: #333d52; -fx-border-width: 1;" />
+                                    </children>
+                                </VBox>
+                                <!-- D10 -->
+                                <VBox alignment="CENTER" spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                    <children>
+                                        <Label text="Dashamsha Chart (D10)" textFill="#d4af37" style="-fx-font-weight: bold;" />
+                                        <StackPane fx:id="d10Pane" VBox.vgrow="ALWAYS" style="-fx-border-color: #333d52; -fx-border-width: 1;" />
+                                    </children>
+                                </VBox>
+                                <!-- D60 -->
+                                <VBox alignment="CENTER" spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                    <children>
+                                        <Label text="Shastiamsha Chart (D60)" textFill="#d4af37" style="-fx-font-weight: bold;" />
+                                        <StackPane fx:id="d60Pane" VBox.vgrow="ALWAYS" style="-fx-border-color: #333d52; -fx-border-width: 1;" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </GridPane>
+                    </content>
+                </Tab>
+
+                <!-- TAB 2: PLANETARY POSITIONS -->
+                <Tab text="Planetary Positions">
+                    <content>
+                        <TableView fx:id="positionsTable" style="-fx-background-color: #121620; -fx-text-fill: white;">
+                            <columns>
+                                <TableColumn fx:id="colPlanet" text="Planet" prefWidth="100.0" />
+                                <TableColumn fx:id="colLongitude" text="Longitude" prefWidth="120.0" />
+                                <TableColumn fx:id="colSign" text="Zodiac Sign" prefWidth="150.0" />
+                                <TableColumn fx:id="colNakshatra" text="Nakshatra" prefWidth="120.0" />
+                                <TableColumn fx:id="colPada" text="Pada" prefWidth="60.0" />
+                                <TableColumn fx:id="colRuler" text="Nakshatra Ruler" prefWidth="120.0" />
+                            </columns>
+                        </TableView>
+                    </content>
+                </Tab>
+
+                <!-- TAB 3: VIMSHOTTARI DASA -->
+                <Tab text="Vimshottari Dasa">
+                    <content>
+                        <TreeView fx:id="vimshottariTree" style="-fx-background-color: #121620; -fx-text-fill: white;" />
+                    </content>
+                </Tab>
+
+                <!-- TAB 4: ASHTOTTARI DASA -->
+                <Tab text="Ashtottari Dasa">
+                    <content>
+                        <TreeView fx:id="ashtottariTree" style="-fx-background-color: #121620; -fx-text-fill: white;" />
+                    </content>
+                </Tab>
+
+                <!-- TAB 5: PLANETARY STRENGTHS (SHADBALA) -->
+                <Tab text="Shadbala &amp; Vargas">
+                    <content>
+                        <TableView fx:id="strengthsTable" style="-fx-background-color: #121620; -fx-text-fill: white;">
+                            <columns>
+                                <TableColumn fx:id="colStrPlanet" text="Planet" prefWidth="100.0" />
+                                <TableColumn fx:id="colSthana" text="Sthana Bala (Rupas)" prefWidth="130.0" />
+                                <TableColumn fx:id="colDig" text="Dig Bala (Rupas)" prefWidth="120.0" />
+                                <TableColumn fx:id="colNaisargika" text="Naisargika (Rupas)" prefWidth="130.0" />
+                                <TableColumn fx:id="colKala" text="Kala Bala (Rupas)" prefWidth="120.0" />
+                                <TableColumn fx:id="colTotal" text="Total Shadbala (Rup)" prefWidth="140.0" />
+                                <TableColumn fx:id="colVargaPoints" text="Varga Benefic Count (D1,D9,D10,D60)" prefWidth="220.0" />
+                            </columns>
+                        </TableView>
+                    </content>
+                </Tab>
+
+                <!-- TAB 6: DASA PREDICTIONS -->
+                <Tab text="Dasa Predictions">
+                    <content>
+                        <VBox spacing="10.0" style="-fx-background-color: #121620; -fx-padding: 15;">
+                            <children>
+                                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                    <children>
+                                        <Label text="Prediction Date:" textFill="#ffffff" />
+                                        <DatePicker fx:id="predDatePicker" style="-fx-background-color: #1a1e29; -fx-text-fill: white;" />
+                                        <Button text="Show Predictions" onAction="#handleShowPredictions" style="-fx-background-color: linear-gradient(to right, #1e3c72, #2a5298); -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" />
+                                    </children>
+                                </HBox>
+                                <Label fx:id="activeDasaLabel" text="No Active Dasa Computed" textFill="#d4af37" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 5 0 5 0;" />
+                                <ScrollPane fitToWidth="true" style="-fx-background: #121620; -fx-background-color: #121620; -fx-border-color: #333d52;" VBox.vgrow="ALWAYS">
+                                    <content>
+                                        <VBox spacing="15.0" style="-fx-background-color: #121620; -fx-padding: 10;">
+                                            <children>
+                                                <Label text="MAHADASA (MAJOR PERIOD) INFLUENCE" textFill="#d4af37" style="-fx-font-weight: bold; -fx-font-size: 13px;" />
+                                                <Label fx:id="mdPredictionLabel" text="-" textFill="#ffffff" wrapText="true" style="-fx-font-size: 12px; -fx-line-spacing: 1.5;" />
+                                                
+                                                <Label text="ANTARDASA (SUB-PERIOD) INFLUENCE" textFill="#d4af37" style="-fx-font-weight: bold; -fx-font-size: 13px; -fx-padding: 10 0 0 0;" />
+                                                <Label fx:id="adPredictionLabel" text="-" textFill="#ffffff" wrapText="true" style="-fx-font-size: 12px; -fx-line-spacing: 1.5;" />
+                                                
+                                                <Label text="PLANETARY STRENGTH ANALYSIS" textFill="#d4af37" style="-fx-font-weight: bold; -fx-font-size: 13px; -fx-padding: 10 0 0 0;" />
+                                                <Label fx:id="strengthCommentaryLabel" text="-" textFill="#ffffff" wrapText="true" style="-fx-font-size: 12px; -fx-line-spacing: 1.5;" />
+                                            </children>
+                                        </VBox>
+                                    </content>
+                                </ScrollPane>
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </children>
+</GridPane>

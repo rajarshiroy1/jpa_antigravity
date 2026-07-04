@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.stocktips.ui.PrimaryController">
+    <TabPane fx:id="mainTabPane" VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE">
+        <!-- Dashboard Tab -->
+        <Tab text="Dashboard (Top 20 BUY)">
+            <VBox spacing="10" style="-fx-padding: 10;">
+                <HBox spacing="10">
+                    <Button text="Run Technical Analysis" onAction="#handleRunAnalysis"/>
+                    <Label fx:id="statusLabel" text="Ready"/>
+                </HBox>
+                <TableView fx:id="predictionsTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colSymbol" text="Symbol" prefWidth="100"/>
+                        <TableColumn fx:id="colPrice" text="Current Price" prefWidth="100"/>
+                        <TableColumn fx:id="colTarget" text="Target Price" prefWidth="100"/>
+                        <TableColumn fx:id="colRsi" text="RSI (14)" prefWidth="80"/>
+                        <TableColumn fx:id="colReasoning" text="Reasoning" prefWidth="600"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+        
+        <!-- Graph Tab -->
+        <Tab text="Stock Graph (3-5 Years)">
+            <VBox spacing="10" style="-fx-padding: 10;">
+                <HBox spacing="10">
+                    <Label text="Ticker Symbol:"/>
+                    <TextField fx:id="graphSymbolField" promptText="e.g. AAPL, MSFT, INFY.NS"/>
+                    <Button text="Load Graph" onAction="#handleLoadGraph"/>
+                </HBox>
+                <LineChart fx:id="stockLineChart" VBox.vgrow="ALWAYS" createSymbols="false">
+                    <xAxis>
+                        <CategoryAxis label="Date" fx:id="xAxis"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="Price (USD/Local)" fx:id="yAxis"/>
+                    </yAxis>
+                </LineChart>
+            </VBox>
+        </Tab>
+        
+        <!-- Tracker Tab -->
+        <Tab text="Prediction Tracker">
+            <VBox spacing="10" style="-fx-padding: 10;">
+                <HBox spacing="10">
+                    <Button text="Refresh Tracker" onAction="#handleRefreshTracker"/>
+                </HBox>
+                <TableView fx:id="trackerTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="trkColDate" text="Date Predicted" prefWidth="120"/>
+                        <TableColumn fx:id="trkColSymbol" text="Symbol" prefWidth="100"/>
+                        <TableColumn fx:id="trkColPredictedPrice" text="Entry Price" prefWidth="100"/>
+                        <TableColumn fx:id="trkColCurrentPrice" text="Current Price" prefWidth="100"/>
+                        <TableColumn fx:id="trkColReturn" text="Return %" prefWidth="100"/>
+                        <TableColumn fx:id="trkColStatus" text="Status" prefWidth="150"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>
