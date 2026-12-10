@@ -32,8 +32,9 @@ public class CountDownLatchExample {
 
         boolean allDone = latch.await(5,TimeUnit.SECONDS);
         if(allDone){
-
             System.out.println("All subtasks completed " + latch.getCount());
+        }else{
+            System.out.println("Timed out waiting for subtasks");
         }
 
         ex.shutdown();
