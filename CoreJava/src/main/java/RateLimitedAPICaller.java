@@ -26,7 +26,7 @@ public class RateLimitedAPICaller {
                 IO.println("Lock released ");
             }
                 }else{
-                int count = lockDenied.incrementAndGet();
+                int count = lockDenied.incrementAndGet();   
                 System.out.println("Lock denied " + count);
             }
     }
