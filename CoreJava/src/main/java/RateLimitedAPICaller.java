@@ -31,7 +31,7 @@ public class RateLimitedAPICaller {
             }
     }
     public static void main(String [] args) throws InterruptedException{
-
+        
         ExecutorService pool = Executors.newCachedThreadPool();
 
         for(int i = 0 ;i<100; i++ ) {
