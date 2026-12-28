@@ -42,15 +42,15 @@ public class MultiStageCompleteableFuture {
 
         long startMs= System.currentTimeMillis();
 
-       String result =  flight.thenCombine(hotel,(x,y)->x.concat(y)).
+        flight.thenCombine(hotel,(x,y)->x.concat(y)).
                thenCombine(weatherFuture.exceptionally(x->{
                    System.out.println("Weather failed ");
                    return "Weather error";
-               }),(x,y)->x.concat(y)).get();
+               }),(x,y)->x.concat(y)).thenAccept(x->{System.out.println(x);});
         long endMs= System.currentTimeMillis();
 
 
-        System.out.println("Result of completeable combinations:  " + result + " time taken "+ (endMs-startMs));
+        //System.out.println("Result of completeable combinations:  " + result + " time taken "+ (endMs-startMs));
        ex.shutdown();
 
     }
